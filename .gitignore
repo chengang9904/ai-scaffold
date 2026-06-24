@@ -1,2 +1,26 @@
 .worktrees
 .worktrees/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# environment
+.env
+.env.local
+.env.*.local
+
+# Java
+target/
+*.class
+*.log
+
+# Node
+node_modules/
+dist/
+coverage/
+
+# Docker volumes and temp files
+.tmp/
