@@ -22,7 +22,7 @@
     <rocketmq-client.version>5.0.8</rocketmq-client.version>
     <resilience4j.version>2.3.0</resilience4j.version>
     <testcontainers.version>1.21.2</testcontainers.version>
-    <spotless.version>2.44.5</spotless.version>
+    <spotless.version>3.7.0</spotless.version>
   </properties>
 
   <dependencyManagement>
