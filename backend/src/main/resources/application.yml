@@ -2,7 +2,7 @@ spring:
   application:
     name: ai-scaffold-api
   profiles:
-    active: dev
+    default: dev
   servlet:
     multipart:
       max-file-size: 10MB

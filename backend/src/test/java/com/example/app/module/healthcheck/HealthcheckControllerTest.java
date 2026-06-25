@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.example.app.common.error.GlobalExceptionHandler;
 import com.example.app.common.trace.TraceIdFilter;
+import com.example.app.config.RateLimitConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -17,7 +18,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(HealthcheckController.class)
-@Import({GlobalExceptionHandler.class, TraceIdFilter.class})
+@Import({GlobalExceptionHandler.class, TraceIdFilter.class, RateLimitConfig.class})
 class HealthcheckControllerTest {
   @Autowired private MockMvc mockMvc;
 

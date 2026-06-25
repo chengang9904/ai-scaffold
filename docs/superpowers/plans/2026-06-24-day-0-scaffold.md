@@ -284,20 +284,21 @@ services:
     container_name: ai-scaffold-rocketmq-broker
     depends_on:
       - rocketmq-namesrv
-    command: sh mqbroker -n rocketmq-namesrv:9876 -c /home/rocketmq/conf/broker.conf
+    environment:
+      NAMESRV_ADDR: rocketmq-namesrv:9876
+    command: sh mqbroker --enable-proxy -c /home/rocketmq/rocketmq-5.3.2/conf/broker.conf
     ports:
       - "${ROCKETMQ_BROKER_PORT:-10911}:10911"
       - "${ROCKETMQ_BROKER_VIP_PORT:-10909}:10909"
     volumes:
-      - ./infra/rocketmq/broker.conf:/home/rocketmq/conf/broker.conf:ro
-      - rocketmq_store:/home/rocketmq/store
+      - ./infra/rocketmq/broker.conf:/home/rocketmq/rocketmq-5.3.2/conf/broker.conf:ro
+      - ./.tmp/rocketmq/store:/home/rocketmq/store
     networks:
       - app_net
 
 volumes:
   postgres_data:
   redis_data:
-  rocketmq_store:
 
 networks:
   app_net:
