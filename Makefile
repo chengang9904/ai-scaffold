@@ -10,7 +10,7 @@ backend-test:
 	cd backend && ./mvnw clean verify
 
 frontend-test:
-	cd frontend && npm run lint && npm run typecheck && npm run test
+	cd frontend && npm run lint && npm run typecheck && npm run test && npm run format:check
 
 frontend-build:
 	cd frontend && npm run build
