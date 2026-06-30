@@ -24,3 +24,4 @@ coverage/
 
 # Docker volumes and temp files
 .tmp/
+.codex/config.toml
